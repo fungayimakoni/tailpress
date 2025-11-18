@@ -1,3 +1,69 @@
+/* Mega Menu Styles */
+.mega-menu-dropdown {
+    top: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    max-height: 0;
+    overflow: hidden;
+}
+
+.group:hover .mega-menu-dropdown {
+    opacity: 1;
+    visibility: visible;
+    max-height: 1000px;
+}
+
+.mega-menu-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+/* Services Navigation Underline */
+.has-mega-menu {
+    position: relative;
+}
+
+.has-mega-menu::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #f97316;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.group:hover .has-mega-menu::after {
+    transform: scaleX(1);
+}
+
+/* Menu Icons */
+.menu-icon svg,
+.menu-icon i {
+    width: 20px;
+    height: 20px;
+}
+
+/* Mobile Menu */
+@media (max-width: 1023px) {
+    .mega-menu-dropdown {
+        position: relative;
+        box-shadow: none;
+        border: none;
+        margin-top: 0.5rem;
+    }
+    
+    .mega-menu-content {
+        grid-template-columns: 1fr;
+        padding: 1rem 0;
+    }
+}
+
+/* Entry Content Styles */
 .entry-content, .block-editor-block-list__layout {
     h1 {
         @apply text-2xl;

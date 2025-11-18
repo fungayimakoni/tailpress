@@ -17,56 +17,73 @@
 
 	<?php do_action( 'tailpress_header' ); ?>
 
-	<header>
-
-		<div class="mx-auto container">
-			<div class="lg:flex lg:justify-between lg:items-center border-b py-6">
-				<div class="flex justify-between items-center">
-					<div>
-						<?php if ( has_custom_logo() ) { ?>
-							<a href="<?php echo get_bloginfo( 'url' ); ?>">
-								<?php the_custom_logo(); ?>
-							</a>
-
-						<?php } else { ?>
-							<div class="text-lg uppercase">
-								<a href="<?php echo get_bloginfo( 'url' ); ?>" class="font-extrabold text-lg uppercase">
-									<?php echo get_bloginfo( 'name' ); ?>
-								</a>
-							</div>
-
-							<p class="text-sm font-light text-gray-600">
-								<?php echo get_bloginfo( 'description' ); ?>
-							</p>
-
-						<?php } ?>
-					</div>
-
-					<div class="lg:hidden">
-						<a href="#" aria-label="Toggle navigation" id="primary-menu-toggle">
-                            <svg viewBox="0 0 20 20" class="inline-block w-6 h-6" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                <g  stroke="none" stroke-width="1" fill="currentColor" fill-rule="evenodd">
-                                    <g id="icon-shape">
-                                        <path d="M0,3 L20,3 L20,5 L0,5 L0,3 Z M0,9 L20,9 L20,11 L0,11 L0,9 Z M0,15 L20,15 L20,17 L0,17 L0,15 Z" id="Combined-Shape"></path>
-                                    </g>
-                                </g>
-                            </svg>
+	<header class="bg-white border-b">
+		<div class="mx-auto container px-4">
+			<div class="flex justify-between items-center py-4">
+				<!-- Logo -->
+				<div class="flex items-center">
+					<?php if ( has_custom_logo() ) { ?>
+						<a href="<?php echo get_bloginfo( 'url' ); ?>" class="flex items-center">
+							<?php the_custom_logo(); ?>
 						</a>
-					</div>
+					<?php } else { ?>
+						<a href="<?php echo get_bloginfo( 'url' ); ?>" class="flex items-center">
+							<span class="text-2xl font-bold">
+								<span class="text-orange-500">tech</span><span class="text-gray-800">brain</span>
+							</span>
+						</a>
+					<?php } ?>
 				</div>
 
-				<?php
+				<!-- Desktop Navigation -->
+				<nav class="hidden lg:flex items-center gap-1">
+					<?php
 					wp_nav_menu(
 						array(
-							'container_id'    => 'primary-menu',
-							'container_class' => 'hidden bg-gray-100 mt-4 p-4 lg:mt-0 lg:p-0 lg:bg-transparent lg:block',
-							'menu_class'      => 'lg:flex lg:-mx-4',
 							'theme_location'  => 'primary',
-							'li_class'        => 'lg:mx-4',
+							'container'       => false,
+							'menu_class'      => 'flex items-center gap-1',
+							'walker'          => new Mega_Menu_Walker(),
 							'fallback_cb'     => false,
 						)
 					);
 					?>
+					
+					<!-- Support Link -->
+					<a href="#" class="px-4 py-2 text-gray-700 hover:text-orange-500 font-medium transition-colors">Support</a>
+					
+					<!-- Contact Us Button -->
+					<a href="#" class="ml-4 px-6 py-2 border-2 border-orange-500 text-orange-500 rounded-full hover:bg-orange-500 hover:text-white font-medium transition-all">Contact Us</a>
+				</nav>
+
+				<!-- Mobile Menu Toggle -->
+				<div class="lg:hidden">
+					<button aria-label="Toggle navigation" id="primary-menu-toggle" class="text-gray-700">
+						<svg viewBox="0 0 20 20" class="w-6 h-6" fill="currentColor">
+							<path d="M0,3 L20,3 L20,5 L0,5 L0,3 Z M0,9 L20,9 L20,11 L0,11 L0,9 Z M0,15 L20,15 L20,17 L0,17 L0,15 Z"></path>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Mobile Menu -->
+		<div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+			<div class="container mx-auto px-4 py-4">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location'  => 'primary',
+						'container'       => false,
+						'menu_class'      => 'space-y-2',
+						'fallback_cb'     => false,
+					)
+				);
+				?>
+				<div class="pt-4 space-y-2">
+					<a href="#" class="block py-2 text-gray-700 hover:text-orange-500">Support</a>
+					<a href="#" class="block py-2 px-4 border border-orange-500 text-orange-500 rounded-full text-center hover:bg-orange-500 hover:text-white">Contact Us</a>
+				</div>
 			</div>
 		</div>
 	</header>

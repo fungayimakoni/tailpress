@@ -171,3 +171,8 @@ function tailpress_nav_menu_add_submenu_class( $classes, $args, $depth ) {
 }
 
 add_filter( 'nav_menu_submenu_css_class', 'tailpress_nav_menu_add_submenu_class', 10, 3 );
+
+/**
+ * Include mega menu walker
+ */
+require_once get_template_directory() . '/inc/mega-menu-walker.php';
